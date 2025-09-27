@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+    <div class="card mb-3">
+        <div class="row g-0">
+            <div class="col-md-4">
+            <div class="col-md-8">
+                <div class="card-body">
+                    <img src="{{ url_for('static', filename=movie['Image URL']) }}" class="card-img-top" alt="{{ movie['Title'] }}">
+                    <h3 class="card-title">{{ movie['Title'] }} ({{ movie['Year'] }})</h3>
+                    <p class="card-text">IMDb Rating: <strong>{{ movie['IMDb Rating'] }}</strong></p>
+                    <p class="card-text"><small class="text-muted">{{ movie['Genre'] }}</small></p>
+                    <a href="{{ movie['Platform URL'] }}" class="btn btn-primary" target="_blank">Watch on Platform</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <h4>Trailer</h4>
+    <div class="embed-responsive embed-responsive-16by9">
+        <iframe class="embed-responsive-item" src="{{ movie['Trailer URL'] }}" allowfullscreen></iframe>
+    </div>
+</div>
+{% endblock %}
